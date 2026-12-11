@@ -5,7 +5,9 @@ import '../models/cart_item.dart';
 import '../models/product.dart';
 
 class CartPage extends StatefulWidget {
-  const CartPage({super.key});
+  const CartPage({super.key, this.email = 'kasir@mamamiamart.com'});
+
+  final String email;
 
   @override
   State<CartPage> createState() => _CartPageState();

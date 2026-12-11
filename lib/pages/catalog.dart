@@ -70,7 +70,9 @@ class ProductCard extends StatelessWidget {
 }
 
 class CatalogPage extends StatefulWidget {
-  const CatalogPage({super.key});
+  const CatalogPage({super.key, this.email = 'kasir@mamamiamart.com'});
+
+  final String email;
 
   @override
   State<CatalogPage> createState() => _CatalogPageState();

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'profile.dart';
+import 'home.dart';
 import 'register.dart';
 
 class LoginPage extends StatefulWidget {
@@ -39,18 +39,18 @@ class _LoginPageState extends State<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Selamat Datang di',
-                  style: Theme.of(context).textTheme.headlineSmall,
+                  'Hi, Selamat Datang di',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Colors.black),
                 ),
                 Text(
                   'Aplikasi Kasir Mamamia Mart',
-                  style: Theme.of(context).textTheme.headlineMedium,
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: const Color.fromARGB(255, 87, 47, 161), fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  'Silakan Masuk dengan Akun Anda',
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  'Silakan Masuk untuk melanjutkan',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.black),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 48),
                 Image.asset('assets/images/login.png', height: 180),
                 const SizedBox(height: 24),
                 TextFormField(
@@ -89,6 +89,7 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
+                  height: 40,
                   child: ElevatedButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
@@ -96,22 +97,25 @@ class _LoginPageState extends State<LoginPage> {
                           context,
                           MaterialPageRoute(
                             builder: (context) =>
-                                ProfilePage(email: emailController.text),
+                                HomePage(email: emailController.text),
                           ),
                           (route) => false,
                         );
                       }
                     },
                     style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 87, 47, 161),
+                      foregroundColor: Colors.white,
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                         side: const BorderSide(color: Colors.grey, width: 1),
                       ),
                     ),
-                    child: const Text('Masuk'),
+                    child: const Text('Masuk', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 100),
                 TextButton(
                   onPressed: () {
                     Navigator.pushAndRemoveUntil(
@@ -122,7 +126,17 @@ class _LoginPageState extends State<LoginPage> {
                       (route) => true,
                     );
                   },
-                  child: const Text('Belum punya akun? Daftar disini'),
+                  child: const Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: 'Belum punya akun?  ', style: TextStyle(color: Colors.black)),
+                        TextSpan(
+                          text: 'Daftar disini',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
