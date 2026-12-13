@@ -1,8 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'pages/login.dart';
+import 'providers/cart_provider.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {

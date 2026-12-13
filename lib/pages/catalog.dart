@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart'; // samakan dengan file lain
+import 'package:provider/provider.dart';
 
 import '../pages/cart.dart';
 import '../models/product.dart';
 import '../utils/format.dart';
+import '../widgets/app_bottom_nav.dart';
+import '../providers/cart_provider.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
@@ -79,24 +82,6 @@ class CatalogPage extends StatefulWidget {
 }
 
 class _CatalogPageState extends State<CatalogPage> {
-  final Map<int, int> _jumlah = {};
-
-  int get _jumlahKeranjang {
-    int total = 0;
-    for (final p in dummyProducts) {
-      total += _jumlah[p.productId] ?? 0;
-    }
-    return total;
-  }
-
-  int get _totalHarga {
-    int total = 0;
-    for (final p in dummyProducts) {
-      total += (_jumlah[p.productId] ?? 0) * p.productPrice;
-    }
-    return total;
-  }
-
   final TextEditingController _searchController = TextEditingController();
   String _kataKunci = '';
 
@@ -116,8 +101,17 @@ class _CatalogPageState extends State<CatalogPage> {
 
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Kasir (Katalog Pemesanan)')),
+      appBar: AppBar(
+        title: const Text(
+          'Kasir',
+          style: TextStyle(
+            color: Color.fromARGB(255, 87, 47, 161),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -170,20 +164,23 @@ class _CatalogPageState extends State<CatalogPage> {
                       final p = produk[index];
                       return ProductCard(
                         product: p,
-                        quantity: _jumlah[p.productId] ?? 0,
+                        quantity: cart.getQuantity(p),
                         onAdd: () {
                           setState(() {
-                            _jumlah[p.productId] =
-                                (_jumlah[p.productId] ?? 0) + 1;
+                            context.read<CartProvider>().addToCart(p);
                           });
+
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('${p.productName} masuk keranjang!'),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
                         },
                         onRemove: () {
                           setState(() {
-                            _jumlah[p.productId] =
-                                (_jumlah[p.productId] ?? 0) - 1;
-                            if (_jumlah[p.productId] == 0) {
-                              _jumlah.remove(p.productId);
-                            }
+                            context.read<CartProvider>().removeFromCart(p);
                           });
                         },
                       );
@@ -226,14 +223,14 @@ class _CatalogPageState extends State<CatalogPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '$_jumlahKeranjang Item',
+                            '${cart.totalItems} Item',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            'Total: ${formatRupiah(_totalHarga)}',
+                            'Total: ${formatRupiah(cart.totalPrice)}',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 12,
@@ -250,6 +247,7 @@ class _CatalogPageState extends State<CatalogPage> {
           ),
         ),
       ),
+      bottomNavigationBar: AppBottomNav(currentIndex: 1, email: widget.email),
     );
   }
 }

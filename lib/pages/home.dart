@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'catalog.dart';
 import 'cart.dart';
 import '../widgets/app_bottom_nav.dart'; // <-- PERUBAHAN 1: import widget navbar
+import 'history.dart';
 
 // <-- PERUBAHAN 2: HomePage jadi StatelessWidget & pakai AppBottomNav
 class HomePage extends StatelessWidget {
@@ -46,7 +48,10 @@ class _DashboardContent extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'Hi, $email',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -75,8 +80,20 @@ class _DashboardContent extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Total Penjualan', style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
-                      Text('Semua waktu', style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
+                      Text(
+                        'Total Penjualan',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        'Semua waktu',
+                        style: TextStyle(
+                          color: Colors.grey.shade500,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -94,21 +111,49 @@ class _DashboardContent extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Transaksi', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                            Text(
+                              'Transaksi',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 12,
+                              ),
+                            ),
                             const SizedBox(height: 4),
-                            const Text('300', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                            const Text(
+                              '300',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      Container(width: 1, height: 32, color: Colors.grey.shade300),
+                      Container(
+                        width: 1,
+                        height: 32,
+                        color: Colors.grey.shade300,
+                      ),
                       const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Produk', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                            Text(
+                              'Produk',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 12,
+                              ),
+                            ),
                             const SizedBox(height: 4),
-                            const Text('4', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                            const Text(
+                              '4',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -147,15 +192,31 @@ class _DashboardContent extends StatelessWidget {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: const Icon(Icons.point_of_sale, color: primaryColor),
+                              child: const Icon(
+                                Icons.point_of_sale,
+                                color: primaryColor,
+                              ),
                             ),
                             const SizedBox(width: 10),
                             const Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Kasir baru', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
-                                  Text('Buat penjualan', style: TextStyle(color: Colors.white70, fontSize: 11)),
+                                  Text(
+                                    'Kasir baru',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Buat penjualan',
+                                    style: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 11,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -194,15 +255,30 @@ class _DashboardContent extends StatelessWidget {
                                 color: Colors.teal.shade50,
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: Icon(Icons.receipt_long, color: Colors.teal.shade700),
+                              child: Icon(
+                                Icons.receipt_long,
+                                color: Colors.teal.shade700,
+                              ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Pesanan', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                  Text('Kelola order', style: TextStyle(color: Colors.grey.shade600, fontSize: 11)),
+                                  const Text(
+                                    'Pesanan',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Kelola order',
+                                    style: TextStyle(
+                                      color: Colors.grey.shade600,
+                                      fontSize: 11,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -220,8 +296,18 @@ class _DashboardContent extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('OPERASIONAL TOKO', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade600)),
-                Text('Contoh data', style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+                Text(
+                  'OPERASIONAL TOKO',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+                Text(
+                  'Contoh data',
+                  style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -239,18 +325,45 @@ class _DashboardContent extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Pesanan hari ini', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                      Text('24 order', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                      const Text(
+                        'Pesanan hari ini',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                      Text(
+                        '24 order',
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      _buildStatusBox('3', 'Menunggu', Colors.orange.shade50, Colors.orange.shade800),
+                      _buildStatusBox(
+                        '3',
+                        'Menunggu',
+                        Colors.orange.shade50,
+                        Colors.orange.shade800,
+                      ),
                       const SizedBox(width: 8),
-                      _buildStatusBox('5', 'Diproses', Colors.indigo.shade50, Colors.indigo.shade800),
+                      _buildStatusBox(
+                        '5',
+                        'Diproses',
+                        Colors.indigo.shade50,
+                        Colors.indigo.shade800,
+                      ),
                       const SizedBox(width: 8),
-                      _buildStatusBox('16', 'Selesai', Colors.green.shade50, Colors.green.shade800),
+                      _buildStatusBox(
+                        '16',
+                        'Selesai',
+                        Colors.green.shade50,
+                        Colors.green.shade800,
+                      ),
                     ],
                   ),
                 ],
@@ -272,31 +385,73 @@ class _DashboardContent extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Kesehatan stok', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      const Text(
+                        'Kesehatan stok',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
                       GestureDetector(
                         onTap: () {},
-                        child: const Text('Kelola produk', style: TextStyle(color: primaryColor, fontWeight: FontWeight.w600, fontSize: 12)),
+                        child: const Text(
+                          'Kelola produk',
+                          style: TextStyle(
+                            color: primaryColor,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
-                  Text('Pantau ketersediaan dari 4 produk', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                  Text(
+                    'Pantau ketersediaan dari 4 produk',
+                    style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                          decoration: BoxDecoration(color: Colors.orange.shade50, borderRadius: BorderRadius.circular(8)),
-                          child: Text('1 stok menipis', style: TextStyle(color: Colors.orange.shade900, fontWeight: FontWeight.w600, fontSize: 12)),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                            horizontal: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.orange.shade50,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            '1 stok menipis',
+                            style: TextStyle(
+                              color: Colors.orange.shade900,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                          decoration: BoxDecoration(color: Colors.red.shade50, borderRadius: BorderRadius.circular(8)),
-                          child: Text('0 stok habis', style: TextStyle(color: Colors.red.shade900, fontWeight: FontWeight.w600, fontSize: 12)),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                            horizontal: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade50,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            '0 stok habis',
+                            style: TextStyle(
+                              color: Colors.red.shade900,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -319,17 +474,48 @@ class _DashboardContent extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Transaksi terakhir', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                      GestureDetector(
-                        onTap: () {},
-                        child: const Text('Lihat semua', style: TextStyle(color: primaryColor, fontWeight: FontWeight.w600, fontSize: 12)),
+                      const Text(
+                        'Transaksi terakhir',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                      MouseRegion(
+                        cursor: SystemMouseCursors.click,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => HistoryPage(email: email),
+                              ),
+                            );
+                          },
+                          child: const Text(
+                            'Lihat semua',
+                            style: TextStyle(
+                              color: primaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  _buildTransactionRow('#ORD-024', 'Tunai · 09.05 · Selesai', 'Rp 85.000'),
+                  _buildTransactionRow(
+                    '#ORD-024',
+                    'Tunai · 09.05 · Selesai',
+                    'Rp 85.000',
+                  ),
                   const Divider(height: 20),
-                  _buildTransactionRow('#ORD-023', 'QRIS · 08.52 · Selesai', 'Rp 62.000'),
+                  _buildTransactionRow(
+                    '#ORD-023',
+                    'QRIS · 08.52 · Selesai',
+                    'Rp 62.000',
+                  ),
                 ],
               ),
             ),
@@ -339,7 +525,12 @@ class _DashboardContent extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusBox(String count, String label, Color bgColor, Color textColor) {
+  Widget _buildStatusBox(
+    String count,
+    String label,
+    Color bgColor,
+    Color textColor,
+  ) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -350,7 +541,14 @@ class _DashboardContent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(count, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor)),
+            Text(
+              count,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: textColor,
+              ),
+            ),
             const SizedBox(height: 2),
             Text(label, style: TextStyle(fontSize: 11, color: textColor)),
           ],
@@ -366,12 +564,21 @@ class _DashboardContent extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(orderId, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+            Text(
+              orderId,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+            ),
             const SizedBox(height: 2),
-            Text(subtitle, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+            Text(
+              subtitle,
+              style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+            ),
           ],
         ),
-        Text(amount, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+        Text(
+          amount,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+        ),
       ],
     );
   }

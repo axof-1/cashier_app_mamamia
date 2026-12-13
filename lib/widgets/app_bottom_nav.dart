@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../pages/home.dart';
 import '../pages/catalog.dart';
-import '../pages/cart.dart';
 import '../pages/profile.dart';
+import '../pages/history.dart';
 
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
@@ -26,7 +26,7 @@ class AppBottomNav extends StatelessWidget {
         targetPage = CatalogPage(email: email);
         break;
       case 2:
-        targetPage = CartPage(email: email);
+        targetPage = HistoryPage(email: email);
         break;
       case 3:
         targetPage = ProfilePage(email: email);

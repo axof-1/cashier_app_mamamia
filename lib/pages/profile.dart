@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'login.dart';
 import 'catalog.dart';
+import '../widgets/app_bottom_nav.dart';
 
 // 1. Data satu menu: judul, ikon, dan warna
 class MenuKasir {
@@ -31,7 +33,15 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile Page')),
+      appBar: AppBar(
+        title: const Text(
+          'Profile Page',
+          style: TextStyle(
+            color: Color.fromARGB(255, 87, 47, 161),
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
@@ -97,6 +107,7 @@ class ProfilePage extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: AppBottomNav(currentIndex: 3, email: email),
     );
   }
 }
