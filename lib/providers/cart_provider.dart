@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/cart_item.dart';
 import '../models/product.dart';
 
@@ -20,14 +21,17 @@ class CartProvider with ChangeNotifier {
     return total;
   }
 
-  // Getter total harga seluruh belanjaan
-  int get totalPrice {
-    int total = 0;
-    for (final item in _items) {
-      total += item.product.productPrice * item.quantity;
+  // Getter totalAmount (double) untuk mengkalkulasi total harga otomatis
+  double get totalAmount {
+    var total = 0.0;
+    for (var item in _items) {
+      total += item.price * item.quantity;
     }
     return total;
   }
+
+  // Getter pembantu (int) agar kompatibel dengan formatRupiah(int) di CatalogPage
+  int get totalPrice => totalAmount.round();
 
   // Pajak (0 sesuai mockup referensi, atau bisa diubah ke (totalPrice * 0.11).round())
   int get taxAmount => 0;
@@ -36,41 +40,58 @@ class CartProvider with ChangeNotifier {
   int get discountAmount => ((totalPrice * _discountPercent) / 100).round();
 
   // Estimasi tagihan akhir
-  int get grandTotal => (totalPrice + taxAmount - discountAmount).clamp(0, 999999999);
+  int get grandTotal =>
+      (totalPrice + taxAmount - discountAmount).clamp(0, 999999999);
 
   // Cek jumlah quantity untuk 1 produk tertentu (dipakai oleh ProductCard)
   int getQuantity(Product product) {
-    final index = _items.indexWhere(
-      (item) => item.product.productId == product.productId,
-    );
+    final id = product.productId.toString();
+    final index = _items.indexWhere((item) => item.id == id);
     if (index == -1) return 0;
     return _items[index].quantity;
   }
 
   // Logika Tambah Produk ke Keranjang
   void addToCart(Product product) {
-    final index = _items.indexWhere(
-      (item) => item.product.productId == product.productId,
-    );
+    final id = product.productId.toString();
+    final index = _items.indexWhere((item) => item.id == id);
 
-    if (index != -1) {
-      // Jika produk sudah ada di keranjang, naikkan quantity-nya
+    if (index >= 0) {
       _items[index].quantity++;
     } else {
-      // Jika belum ada, masukkan sebagai item baru dengan quantity 1
-      _items.add(CartItem(product: product, quantity: 1));
+      _items.add(
+        CartItem(
+          id: id,
+          title: product.productName,
+          price: product.productPrice.toDouble(),
+          image: product.productImage,
+          quantity: 1,
+        ),
+      );
     }
 
     notifyListeners(); // Kirim sinyal ke seluruh UI yang mendengarkan
   }
 
   // Logika Kurangi / Hapus Produk dari Keranjang
+  // Kurangi produk dari CatalogPage
   void removeFromCart(Product product) {
-    final index = _items.indexWhere(
-      (item) => item.product.productId == product.productId,
-    );
+    decrementQuantity(product.productId.toString());
+  }
 
-    if (index != -1) {
+  // SESI 8: 1. Logika Menambah Kuantitas Barang
+  void incrementQuantity(String id) {
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index >= 0) {
+      _items[index].quantity++;
+      notifyListeners();
+    }
+  }
+
+  // SESI 8: 2. Logika Mengurangi Kuantitas & Auto-Remove saat 0
+  void decrementQuantity(String id) {
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index >= 0) {
       if (_items[index].quantity > 1) {
         _items[index].quantity--;
       } else {
@@ -93,4 +114,3 @@ class CartProvider with ChangeNotifier {
     notifyListeners();
   }
 }
-
